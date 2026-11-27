@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Venom Victory Launcher",
+  "version": "0.4.2",
+  "identifier": "com.venom-victory.launcher",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Venom Victory Launcher",
+        "width": 980,
+        "height": 640,
+        "minWidth": 860,
+        "minHeight": 560
+      }
+    ],
+    "security": {
+      "csp": null
+    },
+    "withGlobalTauri": true
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "publisher": "Venom Victory Team",
+    "copyright": "Copyright (c) 2026 Venom Victory Team. GPL-3.0",
+    "category": "Game",
+    "shortDescription": "Community launcher shell for GTA VI PC compatibility efforts",
+    "longDescription": "Venom Victory is a fan-made launcher shell for the GTA VI PC compatibility community. It wraps community compatibility layers with a verify-and-launch flow, build status from public trackers, and local crash logging. No game content is included or distributed."
+  }
+}

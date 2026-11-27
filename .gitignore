@@ -1,0 +1,6 @@
+target/
+gen/
+src-tauri/gen/
+src-tauri/binaries/
+src-tauri/installer/
+*.exe
