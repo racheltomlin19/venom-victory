@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.4.2 — 2026-11-29
+
+- GTA-themed launcher art and hero screen
+- Tracker status line: exe drop date, tracked efforts, framerate race
+- Log-path surfacing in the status bar and crash state
+- Publisher/copyright metadata in the Windows version resource
+
+## 0.4.1 — 2026-11-28
+
+- Verify-files flow with per-step progress
+- Launch retry state with exit-code surfacing
+
+## 0.4.0 — 2026-11-27
+
+- Initial public shell: Tauri 2 + single-file frontend, app_info command,
+  verify-and-launch flow skeleton
