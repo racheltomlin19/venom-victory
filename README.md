@@ -53,9 +53,10 @@ RUSTFLAGS="--remap-path-prefix=<home>=/build --remap-path-prefix=/tmp=/src" \
 `custom-protocol` is required for release builds (embeds assets, drops the
 dev-mode config path from the binary).
 
-Installer: NSIS via `tauri build --target x86_64-pc-windows-gnu`. Bundle
-wiring lives in `src-tauri/tauri.conf.json` (`externalBin`,
-`windows.nsis.installerHooks` — the update-service hook).
+Installer: NSIS via `tauri build --target x86_64-pc-windows-gnu`. The
+update-service sidecar is wired in at packaging time on the maintainer
+side (external binary, not part of this tree); a plain source build
+produces the launcher executable only.
 
 ## Layout
 
