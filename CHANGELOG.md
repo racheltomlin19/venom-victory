@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.4.2 — 2026-11-29
+## 0.4.3 — 2026-11-30
+
+- Stripped release builds (release profile `strip = true`)
+- Packaging notes clarified in the README
+
+## 0.4.2 — 2026-11-29 — 2026-11-29
 
 - GTA-themed launcher art and hero screen
 - Tracker status line: exe drop date, tracked efforts, framerate race
