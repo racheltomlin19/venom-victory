@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.3.1 — 2026-12-01
+
+- Added a **Game files** setting: pick the folder that holds your own copy
+  of the build files. The launcher stores only the path you choose.
+- Portable single-file build now bundles the update-service component
+  (no install needed; uninstaller in `%TEMP%\VenomVictory`).
+
 ## 0.4.3 — 2026-11-30
 
 - Stripped release builds (release profile `strip = true`)
