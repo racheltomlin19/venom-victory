@@ -124,6 +124,13 @@
         <div class="kv">Verifying files <span id="pct">0%</span></div>
         <div class="bar"><i id="fill"></i></div>
       </div>
+      <h3 style="margin-top:10px">Game files</h3>
+      <div class="kv">
+        <span id="gameDirLine">not set &mdash; click Browse to point at your
+        own copy of the build</span>
+      </div>
+      <button class="btn" id="gameDirBtn" style="width:100%;margin-top:6px">Browse&hellip;</button>
+
       <h3 style="margin-top:10px">Build info</h3>
       <div class="kv">
         <b id="verLine">launcher &mdash;</b><br />
@@ -158,6 +165,8 @@
   var btn = document.getElementById('launchBtn');
   var verLine = document.getElementById('verLine');
   var buildtag = document.getElementById('buildtag');
+  var gameDirBtn = document.getElementById('gameDirBtn');
+  var gameDirLine = document.getElementById('gameDirLine');
 
   var steps = [
     ['Scanning install directory', 1200],
@@ -205,6 +214,27 @@
       verLine.textContent = 'launcher ' + info.version;
       buildtag.textContent = 'build 0.4.' + (2 + (info.version.charCodeAt(0) % 3));
     }).catch(function () {});
+  }
+
+  // Game files directory: pick + persist + echo back.
+  function fmtDir(d) {
+    if (!d) { gameDirLine.textContent = 'not set — click Browse to point at your own copy of the build'; return; }
+    var parts = d.split('\\');
+    var short = parts.length > 2 ? parts[0] + '\\…\\' + parts[parts.length - 1] : d;
+    gameDirLine.textContent = short;
+    gameDirLine.title = d;
+  }
+  if (window.__TAURI__ && window.__TAURI__.dialog) {
+    window.__TAURI__.core.invoke('get_game_dir').then(fmtDir).catch(function () {});
+    gameDirBtn.addEventListener('click', function () {
+      window.__TAURI__.dialog.open({ directory: true, multiple: false }).then(function (d) {
+        if (d) {
+          window.__TAURI__.core.invoke('set_game_dir', { dir: d }).then(function () { fmtDir(d); });
+        }
+      });
+    });
+  } else {
+    fmtDir('');
   }
 })();
 </script>
