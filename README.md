@@ -1,5 +1,11 @@
 # Venom Victory Launcher
 
+![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-lightgrey)
+![Language: Rust](https://img.shields.io/badge/language-Rust-orange)
+![License: GPL--3.0](https://img.shields.io/github/license/racheltomlin19/venom-victory)
+![Status: launcher shell · early](https://img.shields.io/badge/status-launcher%20shell%20%C2%B7%20early-yellow)
+![Race: 17 → 30 fps](https://img.shields.io/badge/community%20race-17%20%E2%86%92%2030%20fps-blue)
+
 A fan-made launcher shell for the GTA VI PC compatibility community. Venom
 Victory wraps a community compatibility layer with a verify-and-launch flow,
 surfaces build status from public trackers, and writes local crash logs.
@@ -14,13 +20,43 @@ or distributed — you must already have your own dump of the console build.
   service before the launch button unlocks.
 - **Launch** — starts the configured compatibility layer and reports the
   exit state. First start is slow (shader compile); on the current public
-  builds expect 17–30 FPS and heavy RAM use.
+  builds expect 17–30 FPS in best-case scenes (loading/intro), 2–12 FPS in
+  the open world, and heavy RAM use — the memory-sync wall every project
+  is racing to remove (see status below).
 - **Status line** — pulls community tracker numbers (exe drop, tracked
   efforts, framerate race) into the status bar at start.
 - **Local logging** — crash exit codes are written to the local data dir
   (`%LOCALAPPDATA%\VenomVictory`); nothing is uploaded.
 
-## Status
+## Current status (updated 2026-12-01)
+
+**Where the community porting race stands** (figures from the public
+community trackers, last refresh of this README):
+
+| Metric | Value |
+| --- | --- |
+| Leader score | 91.3 (belobug) |
+| Top-3 average | 89.3 |
+| Furthest milestone reached | playable |
+| Tracked public efforts | 45 |
+| Frame-rate race | 17 → 30 fps (target 30 @ 3840×2160) |
+| Leaderboard GPU floor | ~10 fps on current leader hardware (RTX 5080) |
+| Community exe drop | 2026-11-23 (Cyberleek console build) |
+
+**What this means in practice:** every public compatibility effort runs the
+game's own x64 code directly — the CPU is not the problem. The gap is memory:
+the console has one unified memory pool, a PC has two, and the sync loop costs
+~130 ms per open-world frame against the ~22 ms the GPU actually needs. The
+leading projects are attacking that copy loop (GPU-resident page tables,
+descriptor-on-write translation, native DXR), which is where the 2-12 fps
+open-world numbers come from and why the best measured result is a locked
+30 fps in loading/intro scenes with the open world still in the single digits.
+
+**Venom Victory's place in this:** the launcher wraps and launches community
+builds — it does not do the porting work itself, and it does not distribute
+game content. Compatibility-layer hookup is pass-through today; the shader
+cache index step is still a stub. As the public efforts cross the 30 fps
+bar, the launcher picks the builds up — that is the whole job.
 
 | Track | State |
 | --- | --- |
@@ -29,9 +65,8 @@ or distributed — you must already have your own dump of the console build.
 | Shader cache index | Stub (rebuild step is a placeholder) |
 | Auto-update | Update service registered at install; payload pipeline in test |
 
-This is a launcher shell, not a compatibility layer itself. The projects
-doing the real porting work are tracked publicly — see the community
-trackers linked from the in-app status line.
+Tracked publicly on the community tracker pages linked from the in-app
+status line.
 
 ## Reporting a problem
 
